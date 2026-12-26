@@ -439,6 +439,42 @@ Publicar mudanças feitas no código do site:
 vercel deploy --prod --cwd M:\.Projects\Trader.AI\painel
 ```
 
+### Notícias (só observação: o robô não usa)
+
+A tarefa `TraderAI Noticias` coleta de hora em hora, no minuto 45, pede a leitura da
+IA e manda para o painel. A IA é o Claude Code deste PC, na conta em que ele estiver
+conectado, e gasta do limite do plano.
+
+Se o painel disser que a IA está desconectada, entre de novo na conta:
+```powershell
+& "C:\nvm4w\nodejs\claude.cmd" auth login
+```
+
+Rodar agora, sem esperar a hora:
+```powershell
+Start-ScheduledTask -TaskName "TraderAI Noticias"
+```
+
+Ver as últimas rodadas:
+```powershell
+Get-Content M:\.Projects\Trader.AI\trader-v10\estado\noticias.log -Encoding utf8 -Tail 10
+```
+
+Ver no terminal o que a IA achou (na pasta `trader-v10`):
+```powershell
+python -m noticias ver
+```
+
+Pausar e retomar:
+```powershell
+Disable-ScheduledTask -TaskName "TraderAI Noticias"
+```
+```powershell
+Enable-ScheduledTask -TaskName "TraderAI Noticias"
+```
+
+Fontes, modelo da IA e limite de notícias por dia: `trader-v10/config/noticias.toml`.
+
 ---
 
 ## 10. Git

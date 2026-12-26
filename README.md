@@ -7,7 +7,7 @@
 
 ![Status](https://img.shields.io/badge/Status-V10%20em%20opera%C3%A7%C3%A3o%20(testnet)-2E7D5B?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.12-yellow?style=for-the-badge&logo=python&logoColor=white)
-![Testes](https://img.shields.io/badge/Testes-219%20passando-2E7D5B?style=for-the-badge)
+![Testes](https://img.shields.io/badge/Testes-241%20passando-2E7D5B?style=for-the-badge)
 ![Dados](https://img.shields.io/badge/Dados-Polars%20%7C%20Binance-F3BA2F?style=for-the-badge&logo=binance&logoColor=black)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
@@ -87,6 +87,7 @@ ciclo por dia e conferência do freio de hora em hora. Código em
 | **Freio** | Queda acima de 25% desde o pico fecha tudo até revisão manual |
 | **Execução** | Só *testnet*: não existe opção para a conta real |
 | **Acompanhamento** | [Painel](painel/README.md) com senha, atualizado de hora em hora |
+| **Notícias** | 13 fontes lidas de hora em hora e avaliadas por uma IA. Só observação: o robô não as usa |
 
 No teste de 10/04/2022 a 23/12/2026: +211%, Sharpe 1,48, pior queda de −12,5%.
 
@@ -164,9 +165,10 @@ Trader.AI/
 │  ══ V10 — sistema atual: carteira de três motores ═══════════════════
 ├── trader-v10/
 │   ├── v10/                       # Motores, carteira, freio, executor (ver README próprio)
-│   ├── config/                    # Estratégia (congelada) e limites de operação
+│   ├── noticias/                  # Coleta de notícias e leitura por IA (não influencia o robô)
+│   ├── config/                    # Estratégia (congelada), limites de operação e fontes de notícias
 │   ├── referencia/                # Dados e pesos da pesquisa, para testes sem internet
-│   └── testes/                    # 108 testes, inclui corretora falsa que falha de propósito
+│   └── testes/                    # 130 testes, inclui corretora falsa que falha de propósito
 │
 ├── painel/                        # Site com senha para acompanhar tudo (Next.js, na Vercel)
 │

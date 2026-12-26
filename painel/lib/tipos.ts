@@ -45,3 +45,19 @@ export type Historico = {
   testnet_v9: { dias: string[]; saldo: number[] };
   roteiro: { etapa: string; pronto_quando: string; situacao: string }[];
 };
+export type Efeito = "positivo" | "negativo" | "neutro";
+export type Noticia = {
+  id: number; fonte: string; link: string; publicada: string; titulo: string; original: string;
+  relevancia: "alta" | "media" | "baixa" | null; efeito: Efeito | null; ativos: string[];
+  observacao: string | null; tambem: { fonte: string; link: string }[];
+};
+export type Noticias = {
+  gerado_em: string;
+  ia: { ok: boolean; login: boolean; modelo: string | null; desde: string | null };
+  fontes: { nome: string; erro: boolean; em_24h: number }[];
+  panorama: { em: string; texto: string } | null;
+  hoje: { humor: number | null; lidas: number; positivas: number; negativas: number; neutras: number };
+  itens: Noticia[];
+  dias: { dia: string; humor: number | null; btc_seguinte: number | null; positivas: number; negativas: number; neutras: number }[];
+  placar: { dias: number; acertos: number; sempre_igual: number };
+};

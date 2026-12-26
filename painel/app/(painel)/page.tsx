@@ -1,9 +1,11 @@
 import { Barras } from "@/componentes/Barras";
 import { Linhas } from "@/componentes/Linhas";
+import { Item } from "@/componentes/Noticias";
 import { Abertura, Quadro, SemDados, Vazio } from "@/componentes/Partes";
-import { lerVivo } from "@/lib/dados";
-import { dataHora, dia, numero, pct, pctSinal, usd } from "@/lib/formato";
+import { lerNoticias, lerVivo } from "@/lib/dados";
+import { dataHora, dia, humorEmPalavras, numero, pct, pctSinal, usd } from "@/lib/formato";
 import { NOMES } from "@/lib/nomes";
+import Link from "next/link";
 
 const META_DIAS = 30;
 
@@ -15,13 +17,16 @@ function resumo(pesos: Record<string, number>): string {
 }
 
 export default async function AoVivo() {
-  const d = await lerVivo();
+  const [d, n] = await Promise.all([lerVivo(), lerNoticias()]);
   if (!d) return <SemDados />;
   const p = d.patrimonio, atual = p.at(-1)?.[1] ?? null, inicial = p[0]?.[1] ?? null;
   const pico = d.freio.pico, queda = atual !== null && pico ? Math.max(0, 1 - atual / pico) : 0;
   const horas = (Date.now() - Date.parse(d.gerado_em)) / 3_600_000;
   const moedas = Object.keys(d.alvo.pesos).filter((m) => d.alvo.pesos[m] || d.posicao?.[m])
     .sort((a, b) => d.alvo.pesos[b] - d.alvo.pesos[a]);
+  const ontem = Date.now() - 24 * 3_600_000;
+  const importantes = (n?.itens ?? []).filter((x) => (x.relevancia === "alta" || x.relevancia === "media") && Date.parse(x.publicada) > ontem)
+    .sort((a, b) => Number(b.relevancia === "alta") - Number(a.relevancia === "alta") || b.publicada.localeCompare(a.publicada)).slice(0, 3);
   const c = d.comparacao, ultimo = c.dias.at(-1);
   return (
     <>
@@ -52,6 +57,11 @@ export default async function AoVivo() {
             <li key={k} style={{ gridTemplateColumns: "1fr" }}><span>{NOMES[k]}</span><small style={{ gridColumn: 1 }}>{resumo(w)}</small></li>))}</ul>
         </section>
       </div>
+      {n && importantes.length > 0 && (
+        <section className="cartao"><h3>Notícias que mais pesam em 24 horas</h3>
+          <p className="nota">Humor: {humorEmPalavras(n.hoje.humor).toLowerCase()}. <Link href="/noticias" prefetch={false}>Ver todas</Link></p>
+          <ul className="noticias">{importantes.map((x) => <Item key={x.id} n={x} />)}</ul>
+        </section>)}
       <section className="cartao"><h3>Últimas execuções</h3>
         <div className="rolagem"><table>
           <thead><tr><th>Quando</th><th>Ordens</th><th>Falhas</th><th>Negociado</th><th>Distância do ideal</th><th>Deslizamento</th></tr></thead>

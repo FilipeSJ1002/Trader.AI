@@ -103,6 +103,26 @@ tr.destaque td { font-weight: 600; }
 .filtros button { font: inherit; font-size: 14px; padding: 5px 13px; border: 1px solid var(--borda); border-radius: 99px; background: var(--cartao); color: var(--texto2); cursor: pointer; }
 .filtros button[aria-pressed="true"] { background: var(--texto); border-color: var(--texto); color: var(--fundo); }
 
+.filtros label { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--texto2); margin-left: auto; cursor: pointer; }
+.filtros input { accent-color: var(--s1); width: 16px; height: 16px; margin: 0; }
+.noticias { list-style: none; display: grid; margin-top: 8px; }
+.noticia { display: grid; grid-template-columns: 130px 1fr; gap: 4px 20px; padding: 16px 0; border-top: 1px solid var(--grade); }
+.noticia:first-child { border: 0; }
+.noticia:last-child { padding-bottom: 0; }
+.noticia h3 a { text-decoration: none; }
+.noticia h3 a:hover { text-decoration: underline; }
+.noticia p { max-width: 80ch; }
+.noticia h3 + p { margin-top: 2px; }
+.noticia .meta { color: var(--texto2); font-size: 14px; margin-top: 4px; }
+.selo b { font-weight: 600; font-size: 14px; }
+.selo i { font-style: normal; font-size: 12px; }
+.selo small { display: block; color: var(--texto2); font-size: 13px; }
+[data-efeito="positivo"] .selo b, .sobe { color: var(--bom-texto); }
+[data-efeito="negativo"] .selo b, .desce { color: var(--ruim-texto); }
+[data-efeito="neutro"] .selo b, [data-efeito="fila"] .selo b { color: var(--texto2); }
+.mais { font: inherit; font-size: 14px; margin-top: 16px; padding: 7px 16px; border: 1px solid var(--borda); border-radius: 8px; background: none; color: var(--texto); cursor: pointer; }
+.mais:hover { background: var(--fundo); }
+
 .versoes { list-style: none; display: grid; }
 .versao { display: grid; grid-template-columns: 60px 1fr 210px; gap: 4px 20px; padding: 18px 0; border-top: 1px solid var(--grade); }
 .versao:first-child { border: 0; padding-top: 4px; }
@@ -136,6 +156,9 @@ tr.destaque td { font-weight: 600; }
   .topo nav a { padding: 10px 8px 9px; font-size: 14px; }
   main { padding: 20px 14px 48px; }
   .cartao { padding: 16px 14px; }
+  .noticia { grid-template-columns: 1fr; }
+  .selo { display: flex; gap: 8px; align-items: baseline; }
+  .filtros label { margin-left: 0; padding: 4px 0; }
   .versao { grid-template-columns: 44px 1fr; }
   .versao .resultado { grid-column: 2; }
 }

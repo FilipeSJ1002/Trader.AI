@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-const PAGINAS = [["/", "Ao vivo"], ["/registro", "Registro"], ["/versoes", "Versões"], ["/modelos", "Modelos"], ["/testes", "Testes"]] as const;
+const PAGINAS = [["/", "Ao vivo"], ["/noticias", "Notícias"], ["/registro", "Registro"], ["/versoes", "Versões"], ["/modelos", "Modelos"], ["/testes", "Testes"]] as const;
 
 export function Navegacao() {
   const atual = usePathname(), router = useRouter();

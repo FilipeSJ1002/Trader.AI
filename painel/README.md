@@ -1,10 +1,12 @@
 # Painel
 
 Site com senha que mostra o andamento do projeto: conta de testnet, registro
-adiante, versões, modelos e testes. Next.js, hospedado na Vercel.
+adiante, notícias, versões, modelos e testes. Next.js, hospedado na Vercel.
 
 - O robô envia um resumo depois de cada ciclo (`trader-v10/v10/painel.py`). As
   chaves da corretora nunca saem do computador.
+- As notícias chegam por outro envio (`trader-v10/noticias/`): título, link e a
+  leitura da IA, sem o texto da matéria.
 - Os números ficam num armazenamento **privado** da Vercel. Não há dado nenhum
   neste repositório, nem no código que o navegador baixa.
 - `lib/dados.ts` é o único caminho até os dados, e confere a sessão ali dentro.

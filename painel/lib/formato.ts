@@ -8,6 +8,9 @@ export const pctSinal = (v: number, casas = 1) =>
   `${menos(nf(casas, { signDisplay: "exceptZero" }).format(v * 100))}%`;
 export const numero = (v: number, casas = 2) => menos(nf(casas).format(v));
 
+export const humorEmPalavras = (h: number | null) =>
+  h === null ? "–" : Math.abs(h) < 0.1 ? "Neutro" : `${Math.abs(h) < 0.4 ? "Pouco " : ""}${h > 0 ? "positivo" : "negativo"}`.replace(/^./, (l) => l.toUpperCase());
+
 export type Formato = "usd" | "pct" | "pctSinal" | "numero" | "capital";
 export const FORMATOS: Record<Formato, (v: number) => string> = {
   usd, pct: (v) => pct(v), pctSinal: (v) => pctSinal(v), numero: (v) => numero(v),

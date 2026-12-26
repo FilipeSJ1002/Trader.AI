@@ -1,0 +1,79 @@
+# Notícias: coleta, leitura pela IA e resumo para o painel.
+# Nada daqui chega ao robô. A estratégia da V10 está congelada em v10.toml.
+
+[ia]
+modelo = "sonnet"            # haiku gasta menos do plano; opus gasta mais
+por_chamada = 30
+chamadas_por_rodada = 2
+por_dia = 150                # teto: a leitura usa o mesmo limite do plano do Claude
+validade_h = 48              # notícia mais velha que isso é guardada, mas não é julgada
+
+[humor]                      # definido em 26/12/2026, antes do primeiro dia de dados
+peso_alta = 3
+peso_media = 1               # baixa não entra na conta
+minimo_no_dia = 3
+
+[[fonte]]
+nome = "Cointelegraph"
+url = "https://cointelegraph.com/rss"
+dominio = "cointelegraph.com"
+
+[[fonte]]
+nome = "The Block"
+url = "https://www.theblock.co/rss.xml"
+dominio = "theblock.co"
+
+[[fonte]]
+nome = "Decrypt"
+url = "https://decrypt.co/feed"
+dominio = "decrypt.co"
+
+[[fonte]]
+nome = "CryptoSlate"
+url = "https://cryptoslate.com/feed/"
+dominio = "cryptoslate.com"
+
+[[fonte]]
+nome = "CryptoPotato"
+url = "https://cryptopotato.com/feed/"
+dominio = "cryptopotato.com"
+
+[[fonte]]
+nome = "Bitcoin Magazine"
+url = "https://bitcoinmagazine.com/feed"
+dominio = "bitcoinmagazine.com"
+
+[[fonte]]
+nome = "DL News"
+url = "https://www.dlnews.com/arc/outboundfeeds/rss/"
+dominio = "dlnews.com"
+
+[[fonte]]
+nome = "Portal do Bitcoin"
+url = "https://portaldobitcoin.uol.com.br/feed/"
+dominio = "portaldobitcoin.uol.com.br"
+
+[[fonte]]
+nome = "Livecoins"
+url = "https://livecoins.com.br/feed/"
+dominio = "livecoins.com.br"
+
+[[fonte]]
+nome = "Fed (juros dos EUA)"
+url = "https://www.federalreserve.gov/feeds/press_monetary.xml"
+dominio = "federalreserve.gov"
+
+[[fonte]]
+nome = "SEC"
+url = "https://www.sec.gov/news/pressreleases.rss"
+dominio = "sec.gov"
+
+[[fonte]]
+nome = "CFTC"
+url = "https://www.cftc.gov/RSS/RSSGP/rssgp.xml"
+dominio = "cftc.gov"
+
+[[fonte]]
+nome = "CNBC Economia"
+url = "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"
+dominio = "cnbc.com"

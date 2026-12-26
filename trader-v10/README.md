@@ -38,6 +38,20 @@ roda: com a máquina desligada, a conta fica sem proteção.
 No PC, a tarefa `TraderAI V10 testnet` do Windows chama `ciclo --armar` de hora em
 hora, sem janela. Problemas viram aviso na tela e ficam em `estado/execucao.log`.
 
+## Notícias
+
+`python -m noticias rodar` lê 13 fontes, pede a uma IA o efeito provável de cada
+notícia em 24 horas e o motivo, e envia ao painel. `python -m noticias ver` mostra no
+terminal. A tarefa `TraderAI Noticias` faz isso de hora em hora.
+
+- **Nada disso chega ao robô.** Um teste garante que `v10/` não importa `noticias/`.
+- A IA é o Claude Code instalado na máquina, sem ferramentas e sem as chaves da corretora.
+- Cada notícia guarda a hora em que foi vista e a hora em que foi julgada, e nada se
+  altera depois. É o que permite testar no futuro se notícia ajuda, sem olhar o futuro.
+- O humor do dia é comparado com o Bitcoin do dia seguinte. A conta foi definida em
+  26/12/2026, antes do primeiro dado.
+- Sem a IA, as notícias esperam na fila por até 48 horas.
+
 ## O que esperar
 
 No teste de 10/04/2022 a 23/12/2026: +211%, Sharpe 1,48, pior queda de −12,5%.
@@ -61,6 +75,8 @@ dias, em que a V10 fica em caixa por falta de história.
 | `v10/agendado.py` | a rodada de hora em hora e os avisos |
 | `v10/corretora.py` | única porta com chave para a Binance, só testnet |
 | `config/operacao.toml` | limites do freio e da execução (fora da trava) |
+| `noticias/` | coleta, leitura da IA e resumo para o painel |
+| `config/noticias.toml` | fontes, modelo da IA, limites e pesos do humor |
 | `estado/` | memória da conta; não vai para o git, não apague |
 | `v10/diario.py` | memória em disco: reiniciar não muda a decisão |
 | `v10/mercado.py` | dados públicos; recusa decidir com buraco |
