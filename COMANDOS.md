@@ -9,6 +9,31 @@ Referência única de operação do projeto. Todo comando importante mora aqui.
 
 ---
 
+## Ligar os robôs (depois de ligar o PC)
+
+Eles voltam sozinhos: basta ligar o PC e entrar na sua conta do Windows. A V10 roda
+no minuto 15 de cada hora, as notícias no minuto 45 e o registro às 21:10. Os
+comandos abaixo servem para não esperar e funcionam em qualquer pasta, sem o venv.
+
+Ligar e rodar tudo agora:
+```powershell
+Get-ScheduledTask "TraderAI*" | Enable-ScheduledTask | Start-ScheduledTask
+```
+
+Ver se está tudo certo (`LastTaskResult` 0 = certo; 267009 = rodando agora):
+```powershell
+Get-ScheduledTask "TraderAI*" | Get-ScheduledTaskInfo | Format-Table TaskName, LastRunTime, LastTaskResult, NextRunTime
+```
+
+Pausar tudo (não fecha as posições):
+```powershell
+Get-ScheduledTask "TraderAI*" | Disable-ScheduledTask
+```
+
+Com o PC desligado ou suspenso nada roda, nem o freio de segurança.
+
+---
+
 ## 1. Ambiente
 
 Criar o ambiente virtual (só na 1ª vez):
@@ -37,7 +62,8 @@ Ligar ou retomar do último checkpoint (nunca perde progresso):
 python v5_train.py --data data_v6 --model-out v6_model.pth --log v6_training.log --label V6.0 --resume --batch 192
 ```
 
-Ligar em segundo plano (treino + paper trading, janelas minimizadas):
+Ligar em segundo plano o treino da V6 e o paper trading da V5. **É da época da V6 e
+não liga a V10**; para os robôs atuais, veja o começo deste arquivo:
 ```powershell
 .\religar_trader.cmd
 ```
