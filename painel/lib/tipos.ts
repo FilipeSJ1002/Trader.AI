@@ -43,6 +43,11 @@ export type Historico = {
     alavancagem: { nome: string; retorno: number; erro: number; queda: number; zeradas: number }[];
   };
   testnet_v9: { dias: string[]; saldo: number[] };
+  acoes?: {
+    periodo: [string, string];
+    planos: { nome: string; referencia: boolean; classe: string; ao_ano: number; sharpe: number; queda: number; periodos: number[] }[];
+    com_v10: { nome: string; retorno: number; sharpe: number; queda: number }[];
+  };
   roteiro: { etapa: string; pronto_quando: string; situacao: string }[];
 };
 export type Efeito = "positivo" | "negativo" | "neutro";

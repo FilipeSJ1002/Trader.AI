@@ -427,8 +427,8 @@ Disable-ScheduledTask -TaskName "TraderAI V10 testnet"
 Enable-ScheduledTask -TaskName "TraderAI V10 testnet"
 ```
 
-O registro com dinheiro fictício roda sozinho todo dia às 21:10, pela tarefa
-`TraderAI Registro` do Windows. Rodar na hora:
+O registro com dinheiro fictício (V10, estratégias anteriores e ações) roda sozinho
+todo dia às 21:10, pela tarefa `TraderAI Registro` do Windows. Rodar na hora:
 ```powershell
 Start-ScheduledTask -TaskName "TraderAI Registro"
 ```

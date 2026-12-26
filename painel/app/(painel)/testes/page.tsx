@@ -38,6 +38,18 @@ export default async function Testes() {
         linhas={h.estresse.map((e) => ({ nome: e.cenario, valor: e.sharpe, nota: `Retorno ${pctSinal(e.retorno, 0)}, pior queda ${pct(e.queda, 0)}` }))} />
       <Dispersao titulo="As 132 regras testadas" descricao="Cada ponto é uma regra. Muitas iam bem até 2024 e pararam de funcionar depois; nenhuma passou no critério definido antes do teste."
         pontos={h.regras} cores={TIPOS} />
+      {h.acoes && (
+        <section className="cartao"><h3>Bolsa de ações</h3>
+          <p className="nota" style={{ marginTop: 6 }}>Dez regras em 14 fundos de índice (ETFs), de {dia(h.acoes.periodo[0])} a {dia(h.acoes.periodo[1])}, já descontados juros e custos. Nenhuma ganhou de simplesmente segurar o SPY (as 500 maiores empresas dos EUA) com folga maior que a sorte.</p>
+          <div className="rolagem"><table>
+            <thead><tr><th>Regra</th><th>Ao ano</th><th>Sharpe</th><th>Pior queda</th>{["Até 2013", "2014–19", "2020–26"].map((x) => <th key={x} style={{ textAlign: "center" }}>{x}</th>)}</tr></thead>
+            <tbody>{h.acoes.planos.map((p) => (
+              <tr key={p.nome} className={p.referencia ? "destaque" : undefined}><td>{p.nome}{p.referencia && " (referência)"}</td><td>{pctSinal(p.ao_ano, 1)}</td><td>{numero(p.sharpe)}</td><td>{pct(p.queda, 0)}</td>
+                {p.periodos.map((v, k) => <td key={k} className="calor" style={{ background: fundo(v) }}>{pctSinal(v, 0)}</td>)}</tr>))}</tbody>
+          </table></div></section>)}
+      {h.acoes && (
+        <Barras titulo="A V10 com um quarto em ações" descricao="Sharpe de abril de 2022 a dezembro de 2026. A diferença é pequena demais para separar de sorte, então a V10 segue igual." formato="numero" valorNome="Sharpe"
+          linhas={h.acoes.com_v10.map((x) => ({ nome: x.nome, valor: x.sharpe, nota: `Retorno ${pctSinal(x.retorno, 0)}, pior queda ${pct(x.queda, 0)}` }))} />)}
     </>
   );
 }
