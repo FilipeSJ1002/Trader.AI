@@ -460,9 +460,16 @@ Ver se o último envio deu certo (`erro` vazio = certo):
 Get-Content M:\.Projects\Trader.AI\trader-v10\estado\painel_envio.json
 ```
 
-Publicar mudanças feitas no código do site:
+Publicar mudanças feitas no código do site: não precisa de comando próprio. O projeto
+`trader-ai-painel` da Vercel está ligado ao GitHub, e cada envio para o `main` que mexe
+na pasta `painel/` publica sozinho em cerca de 1 minuto:
 ```powershell
-vercel deploy --prod --cwd M:\.Projects\Trader.AI\painel
+git -C M:\.Projects\Trader.AI push origin main
+```
+
+Publicar de novo a versão que já está no ar, sem mudar o código:
+```powershell
+vercel redeploy ([uri](Get-Content M:\.Projects\Trader.AI\trader-v10\estado\painel.json | ConvertFrom-Json).url).Host
 ```
 
 ### Notícias (só observação: o robô não usa)

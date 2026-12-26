@@ -7,6 +7,7 @@ import { emitKeypressEvents } from "node:readline";
 import { criarHash } from "./lib/sessao.ts";
 
 const MINIMO = 12;
+const LOCAL = "../trader-v10/estado/painel.json";          // o endereço fica fora do repositório
 process.chdir(import.meta.dirname);
 
 function perguntar(texto) {
@@ -39,6 +40,8 @@ function parar(texto, r) {
 
 if (!process.stdin.isTTY) parar("Rode este comando direto no terminal.");
 if (!existsSync(".vercel/project.json")) parar("Esta pasta não está ligada ao projeto. Rode antes: vercel link");
+if (!existsSync(LOCAL)) parar(`Falta o arquivo com o endereço do site: ${LOCAL}`);
+const { url } = JSON.parse(readFileSync(LOCAL, "utf8"));
 
 const a = await perguntar(`Nova senha (pelo menos ${MINIMO} caracteres): `);
 if ([...a].length < MINIMO) parar(`Muito curta: use pelo menos ${MINIMO} caracteres. Nada foi mudado.`);
@@ -47,7 +50,8 @@ if (a !== await perguntar("Repita a senha: ")) parar("As duas não são iguais. 
 const env = vercel("env add SENHA_HASH production --force --sensitive", await criarHash(a));
 if (env.status !== 0) parar("A Vercel recusou a senha nova. Nada foi mudado.", env);
 console.log("Senha guardada. Publicando o site com ela (cerca de 1 minuto)...");
-const site = vercel("deploy --prod --yes");
-if (site.status !== 0) parar("A senha foi guardada, mas a publicação falhou. Rode de novo: vercel deploy --prod", site);
-const local = "../trader-v10/estado/painel.json";          // o endereço fica fora do repositório
-console.log(`Pronto.${existsSync(local) ? ` Entre em ${JSON.parse(readFileSync(local, "utf8")).url}` : ""}`);
+// Refaz a versão que já está no ar, agora com a senha nova. Código novo entra pelo GitHub.
+const refazer = `redeploy ${new URL(url).hostname}`;
+const site = vercel(refazer);
+if (site.status !== 0) parar(`A senha foi guardada, mas a publicação falhou. Rode de novo: vercel ${refazer}`, site);
+console.log(`Pronto. Entre em ${url}`);

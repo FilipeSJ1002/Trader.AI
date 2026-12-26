@@ -10,6 +10,8 @@ adiante, notícias, versões, modelos e testes. Next.js, hospedado na Vercel.
 - Os números ficam num armazenamento **privado** da Vercel. Não há dado nenhum
   neste repositório, nem no código que o navegador baixa.
 - `lib/dados.ts` é o único caminho até os dados, e confere a sessão ali dentro.
+- Cada `git push` no ramo `main` que mexe nesta pasta publica o site sozinho.
+  Os outros ramos não publicam nada.
 - Sem senha definida, ninguém entra. Trocar a senha derruba todas as sessões.
 
 | Variável na Vercel | O que é |
