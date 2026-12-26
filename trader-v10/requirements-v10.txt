@@ -1,0 +1,11 @@
+# scikit-learn fixado: o modelo congelado (v9_congelada/modelos/oraculo_3d.joblib)
+# foi gravado na 1.7.2 e arquivo joblib não atravessa versões. A V10 NÃO retreina.
+scikit-learn==1.7.2
+joblib
+numpy
+pandas
+polars
+python-binance>=1.0.35
+python-dotenv
+requests
+pytest

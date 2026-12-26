@@ -5,9 +5,9 @@
 >
 > *Trabalho de Conclusão de Curso — Ciência da Computação.*
 
-![Status](https://img.shields.io/badge/Status-V9%20em%20opera%C3%A7%C3%A3o%20(testnet)-2E7D5B?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-V10%20em%20opera%C3%A7%C3%A3o%20(testnet)-2E7D5B?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.12-yellow?style=for-the-badge&logo=python&logoColor=white)
-![Testes](https://img.shields.io/badge/Testes-111%20passando-2E7D5B?style=for-the-badge)
+![Testes](https://img.shields.io/badge/Testes-210%20passando-2E7D5B?style=for-the-badge)
 ![Dados](https://img.shields.io/badge/Dados-Polars%20%7C%20Binance-F3BA2F?style=for-the-badge&logo=binance&logoColor=black)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
@@ -74,10 +74,32 @@ de zero**. A única que atravessou o limiar o fez por ser consistentemente negat
 
 ---
 
-##  Estado atual — V9 em operação
+##  Estado atual — V10 em operação
 
-Em produção na *testnet* da Binance desde **05/09/2026**, sob agendamento diário
-(`systemd timer`, 03:30 UTC).
+Na *testnet* da Binance (dinheiro fictício) desde **26/12/2026**, rodando em um PC: um
+ciclo por dia e conferência do freio de hora em hora. Código em
+[`trader-v10/`](trader-v10/README.md).
+
+| | |
+|---|---|
+| **Estratégia** | Três motores independentes, um terço do capital em cada, em 11 perpétuos |
+| **Motores** | Classificador da V9 · tendência do BTC (compra e vende) · *carry* de *funding* |
+| **Freio** | Queda acima de 25% desde o pico fecha tudo até revisão manual |
+| **Execução** | Só *testnet*: não existe opção para a conta real |
+
+No teste de 10/04/2022 a 23/12/2026: +211%, Sharpe 1,48, pior queda de −12,5%.
+
+> **Esse ganho está inflado.** As peças foram escolhidas olhando o mesmo período; a mesma
+> receita escolhida só com dados até 2024 deu **−0,3%** em 2025–26. Por isso a estratégia está
+> congelada (qualquer alteração a impede de rodar) e será julgada só pelos dias que ainda não
+> aconteceram, aos 365 e aos 730 dias, com critérios escritos antes do primeiro.
+
+---
+
+##  V9 — encerrada
+
+Operou na *testnet* de **05/09/2026 a 07/11/2026**, em um servidor na nuvem que deixou de
+estar disponível.
 
 | | |
 |---|---|
@@ -138,7 +160,14 @@ série completa (divergência medida: `0,00e+00`).
 ```text
 Trader.AI/
 │
-│  ══ V9 — sistema atual, reconstruído do zero ═════════════════════════
+│  ══ V10 — sistema atual: carteira de três motores ═══════════════════
+├── trader-v10/
+│   ├── v10/                       # Motores, carteira, freio, executor (ver README próprio)
+│   ├── config/                    # Estratégia (congelada) e limites de operação
+│   ├── referencia/                # Dados e pesos da pesquisa, para testes sem internet
+│   └── testes/                    # 99 testes, inclui corretora falsa que falha de propósito
+│
+│  ══ V9 — reconstruída do zero ════════════════════════════════════════
 ├── trader-v9/
 │   ├── nucleo/
 │   │   ├── tipos.py               # Barra, Sinal, Posicao, Regime (dataclasses congeladas)
@@ -380,6 +409,7 @@ python processar_dados.py          # CSV -> Parquet
 | **V7** | Barreiras triplas; torneio de modelos | Alvo maior dilui a taxa — depois refutado pela curva de capital |
 | **V8** | Simulação sobre o código de produção | **Nenhuma configuração distinguível de zero** (14 testadas) |
 | **V9** | Dois motores + oráculo de regime | **Sinal real de 53,69% ± 0,90 (t = 3,40), abaixo do limiar de 58%** |
+| **V10** | Carteira de três motores; freio; registro adiante | Sharpe 1,48 no teste, inflado por escolha; julgamento em andamento |
 
 ### Sobre os resultados das gerações V1 a V7
 
@@ -436,6 +466,8 @@ lhe cabe apenas modular a exposição a uma posição comprada.
 - [x] **Etapa 7:** Investigação sistemática dos limites (ablação, calibração, universo, stops)
 - [x] **Etapa 8:** Execução real na Binance Futures com proteção na corretora
 - [x] **Etapa 9:** Instrumento de medição com margem de erro; reconstrução V9; operação contínua
+- [x] **Etapa 10:** Carteira de três motores, freio e executor na *testnet*
+- [ ] **Dezembro de 2027:** Primeiro julgamento da V10, com 365 dias inéditos
 - [ ] **Novembro de 2026:** Dados alternativos — a única alavanca técnica restante
 
 ### A pergunta em aberto

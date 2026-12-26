@@ -1,0 +1,19 @@
+{
+ "config/v10.toml": "fdfc5196c922bdce688347f1203259c7e6cd7788ae4317483ba757858542f9e9",
+ "v10/carteira.py": "b8f286011010ee14552e94e61d8e460051d3f629f95f6678d6f1d88c358b36dd",
+ "v10/motores/__init__.py": "d9252d3fb2849261c9106d2e9b7acf64a94ecdfa393430a26ece7aea022086c3",
+ "v10/motores/carry.py": "aa9d56f911a4013b5462e712f9a060e0c608c5313891ac4ded6aa40d16b3e42d",
+ "v10/motores/classificador.py": "0efcc015a5fb5c0afc221cc4efebd8653d384fa9bbf6b5c2031b6c10fbd2e0e5",
+ "v10/motores/tendencia.py": "a5312864ab28fa01a860c770c6e68975a6291dbfab62cb97ab3df749894157b0",
+ "v9_congelada/config/v9.toml": "527f60f718eaa311b056c9be43f95db1e81963e51bfe13468502d00563bda81d",
+ "v9_congelada/dados/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "v9_congelada/dados/indicadores.py": "9463dd594c960d4e917b4f2d1301bf26307328497c356701c6148acb0ffff0ff",
+ "v9_congelada/dados/visao.py": "f3f06d00d301ffac19c3db08d594399d55630adbab7412ecf695760a8b529d09",
+ "v9_congelada/modelos/oraculo_3d.joblib": "6055aafe8f7d7ab06612ef5db5d96c38d80eabe6bf45b58ea528ce4e08a3410b",
+ "v9_congelada/nucleo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "v9_congelada/nucleo/protocolos.py": "e42217ffbcde0e0c1521e138f335d4edc4a50817fecd3b28fc77f4e396b56ac7",
+ "v9_congelada/nucleo/tipos.py": "21013c9f8c905fb59e3f37ca41e988e4172f0f2c603d16470ed99abaf6ff9e27",
+ "v9_congelada/oraculo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "v9_congelada/oraculo/features.py": "bdea26a46ef2cf0bebcd53d1d24eaccdf210eb7ca9ee3a1e730a30a4b699ae00",
+ "scikit-learn": "1.7.2"
+}

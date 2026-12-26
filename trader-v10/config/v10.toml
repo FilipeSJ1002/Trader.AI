@@ -1,0 +1,37 @@
+# V10 — especificação congelada em 25/12/2026.
+# Mudar um número aqui cria OUTRA estratégia: o registro adiante se recusa a
+# continuar (ver v10/trava.py). Origem dos valores: vault, "Protocolo dos
+# planos V10 (25-12-2026)", planos 2, 6, 8 e 10.
+
+[universo]
+classificador = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "AVAXUSDT"]
+todos = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "AVAXUSDT",
+         "DOGEUSDT", "LINKUSDT", "ADAUSDT", "DOTUSDT", "LTCUSDT"]
+
+[carteira]
+# Partes iguais, de propósito: nenhum peso foi otimizado.
+classificador = 1
+tendencia = 1
+carry = 1
+
+[classificador]
+limiar = 0.5
+memoria_dias = 3        # média das 3 últimas decisões = as 3 fases de 3 dias
+
+[tendencia]
+referencia = "BTCUSDT"
+medias = [50, 100, 150, 200]
+volatilidade_alvo = 0.40
+volatilidade_janela = 30
+escala_maxima = 1.5
+memoria_dias = 1
+
+[carry]
+janela_funding = 7
+compra = 3
+vende = 3
+minimo_moedas = 8
+memoria_dias = 7        # média dos 7 últimos rankings = as 7 fases semanais
+
+[custo]
+por_perna = 0.0007      # 0,05% de taxa + 0,02% de deslizamento

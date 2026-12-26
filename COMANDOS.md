@@ -140,7 +140,9 @@ python v6_executor.py --ajuda-chaves
 
 ---
 
-## 5. Servidor AWS — executor 24/7 na testnet (desde 30/07/2026)
+## 5. Servidor AWS — ENCERRADO em 12/2026 (só histórico)
+
+> O acesso à AWS acabou. O sistema atual roda neste PC: ver a seção 9.
 
 EC2 `ap-northeast-1` (Tóquio) · Ubuntu 24.04 · 911 MB RAM + 2 GB swap · disco 15 GB.
 Pasta `~/trader-ai` (o V4 antigo, parado, fica em `~/Trader.AI`).
@@ -334,11 +336,89 @@ npx -y pyright@latest
 
 ---
 
-## 9. Git
+## 9. V10 — carteira de três motores (só testnet)
 
-Somente o Filipe executa commits e pushes neste projeto.
+Rode de dentro de `trader-v10`, com o venv ativado.
+
+Refazer o teste histórico (sem internet):
+```powershell
+python -m v10 replay
+```
+
+Ver a carteira de agora e as ordens que ela pediria (nada é enviado nem gravado):
+```powershell
+python -m v10 previa --capital 1000
+```
+
+Testes automáticos:
+```powershell
+python -m pytest -q
+```
+
+Simular o ciclo do dia na conta de testnet (nada é enviado):
+```powershell
+python -m v10 operar
+```
+
+Enviar as ordens na testnet:
+```powershell
+python -m v10 operar --armar
+```
+
+Se a conta já tem posições e nenhum outro robô está usando, assumir e operar:
+```powershell
+python -m v10 operar --armar --assumir-conta
+```
+
+Conferir só o freio (queda acima de 25% zera tudo):
+```powershell
+python -m v10 vigiar --armar
+```
+
+Emergência: fechar tudo e parar:
+```powershell
+python -m v10 zerar --armar
+```
+
+Voltar a operar depois do freio ou do `zerar`:
+```powershell
+python -m v10 religar --motivo "escreva aqui o que foi conferido"
+```
+
+**Já roda sozinha:** a tarefa `TraderAI V10 testnet` opera uma vez por dia (a partir
+das 21:15) e confere o freio de hora em hora, enquanto o PC estiver ligado.
+
+Ver o que ela fez por último:
+```powershell
+Get-Content M:\.Projects\Trader.AI\trader-v10\estado\execucao.log -Encoding utf8 -Tail 30
+```
+
+Pausar e retomar (pausar NÃO fecha as posições; para isso, use o `zerar`):
+```powershell
+Disable-ScheduledTask -TaskName "TraderAI V10 testnet"
+```
+```powershell
+Enable-ScheduledTask -TaskName "TraderAI V10 testnet"
+```
+
+O registro com dinheiro fictício roda sozinho todo dia às 21:10, pela tarefa
+`TraderAI Registro` do Windows. Rodar na hora:
+```powershell
+Start-ScheduledTask -TaskName "TraderAI Registro"
+```
+
+Desligar de vez:
+```powershell
+Unregister-ScheduledTask -TaskName "TraderAI Registro"
+```
+
+---
+
+## 10. Git
 
 ```powershell
 git status
-git add . ; git commit -m "mensagem" ; git push origin trader-ai-v6
+git add trader-v10 COMANDOS.md README.md
+git commit -m "mensagem"
+git push origin main
 ```

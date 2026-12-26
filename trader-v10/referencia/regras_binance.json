@@ -1,0 +1,46 @@
+{
+ "BTCUSDT": {
+  "minimo": "50",
+  "passo": "0.001"
+ },
+ "ETHUSDT": {
+  "minimo": "20",
+  "passo": "0.001"
+ },
+ "XRPUSDT": {
+  "minimo": "5",
+  "passo": "0.1"
+ },
+ "LTCUSDT": {
+  "minimo": "20",
+  "passo": "0.001"
+ },
+ "LINKUSDT": {
+  "minimo": "20",
+  "passo": "0.01"
+ },
+ "ADAUSDT": {
+  "minimo": "5",
+  "passo": "1"
+ },
+ "BNBUSDT": {
+  "minimo": "5",
+  "passo": "0.01"
+ },
+ "DOGEUSDT": {
+  "minimo": "5",
+  "passo": "1"
+ },
+ "DOTUSDT": {
+  "minimo": "5",
+  "passo": "0.1"
+ },
+ "SOLUSDT": {
+  "minimo": "5",
+  "passo": "0.01"
+ },
+ "AVAXUSDT": {
+  "minimo": "5",
+  "passo": "1"
+ }
+}

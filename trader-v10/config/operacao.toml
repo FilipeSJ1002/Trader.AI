@@ -1,0 +1,9 @@
+# Como a V10 opera. NÃO define a estratégia, então fica fora da trava.
+
+[freio]
+limite_queda = 0.25          # queda desde o pico que zera tudo (o dobro da pior do teste)
+
+[execucao]
+exposicao_maxima = 0.95      # soma dos |pesos|; em 1x, perto de 1 falta margem. Maior do teste: 0,79
+passadas = 2                 # reenvios no mesmo ciclo do que não executou
+aviso_preco = 0.10           # testnet longe do preço real: avisa
