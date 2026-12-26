@@ -23,6 +23,7 @@ a { color: inherit; }
 
 .topo { border-bottom: 1px solid var(--borda); background: var(--cartao); }
 .topo > div { max-width: 1160px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 28px; }
+.marca { display: flex; align-items: center; gap: 9px; }
 .topo .marca { font-weight: 600; font-size: 17px; }
 .topo nav { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
 .topo nav a { padding: 16px 12px 13px; text-decoration: none; color: var(--texto2); border-bottom: 3px solid transparent; white-space: nowrap; }

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Logo } from "@/componentes/Logo";
 import { Navegacao } from "@/componentes/Navegacao";
 import { exigirSessao } from "@/lib/dados";
 
@@ -9,7 +10,7 @@ export default async function Painel({ children }: { children: ReactNode }) {
   return (
     <>
       <header className="topo"><div>
-        <span className="marca">Trader.AI</span>
+        <span className="marca"><Logo tamanho={26} />Trader.AI</span>
         <Navegacao />
         <form method="post" action="/api/sair"><button type="submit">Sair</button></form>
       </div></header>

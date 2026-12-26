@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Logo } from "@/componentes/Logo";
 import { configurado } from "@/lib/sessao";
 
 export const dynamic = "force-dynamic";
@@ -13,14 +14,14 @@ export default async function Entrar({ searchParams }: { searchParams: Promise<{
     <div className="entrada">
       {configurado() ? (
         <form method="post" action="/api/entrar">
-          <h1>Trader.AI</h1>
+          <h1 className="marca"><Logo tamanho={38} />Trader.AI</h1>
           <label htmlFor="senha">Senha</label>
           <input id="senha" name="senha" type="password" autoComplete="current-password" required autoFocus maxLength={200} />
           {erro && <p role="alert">{erro}</p>}
           <button type="submit">Entrar</button>
         </form>
       ) : (
-        <div><h1>Trader.AI</h1><p className="vazio">O painel está trancado: a senha ainda não foi definida.</p></div>)}
+        <div><h1 className="marca"><Logo tamanho={38} />Trader.AI</h1><p className="vazio">O painel está trancado: a senha ainda não foi definida.</p></div>)}
     </div>
   );
 }
