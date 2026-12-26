@@ -21,15 +21,16 @@ h3 { font-size: 15px; font-weight: 600; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; border-radius: 4px; }
 
-.topo { border-bottom: 1px solid var(--borda); background: var(--cartao); }
-.topo > div { max-width: 1160px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 28px; }
-.marca { display: flex; align-items: center; gap: 9px; }
-.topo .marca { font-weight: 600; font-size: 17px; }
+.marca { display: flex; align-items: center; font-family: var(--grife), serif; font-weight: 400; text-transform: uppercase; color: #f0dcab; }
+.topo { background: #0a0a09; border-bottom: 1px solid #3a2f1a; color: #f4f1ea; }
+.topo > div { max-width: 1160px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 32px; }
+.topo .marca { gap: 12px; font-size: 18px; letter-spacing: .16em; }
 .topo nav { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
-.topo nav a { padding: 16px 12px 13px; text-decoration: none; color: var(--texto2); border-bottom: 3px solid transparent; white-space: nowrap; }
-.topo nav a:hover { color: var(--texto); }
-.topo nav a[aria-current] { color: var(--texto); font-weight: 500; border-color: var(--s1); }
-.topo button { font: inherit; color: var(--texto2); background: none; border: 0; padding: 8px 0; cursor: pointer; }
+.topo nav a { padding: 19px 12px 16px; text-decoration: none; color: #a8a297; border-bottom: 3px solid transparent; white-space: nowrap; }
+.topo nav a:hover { color: #f4f1ea; }
+.topo nav a[aria-current] { color: #f4f1ea; font-weight: 500; border-color: #dcae52; }
+.topo button { font: inherit; color: #a8a297; background: none; border: 0; padding: 8px 0; cursor: pointer; }
+.topo button:hover { color: #f4f1ea; }
 main { max-width: 1160px; margin: 0 auto; padding: 28px 20px 64px; display: grid; gap: 20px; }
 main > * { min-width: 0; }
 .abertura p { color: var(--texto2); max-width: 85ch; margin-top: 4px; }
@@ -115,12 +116,17 @@ tr.destaque td { font-weight: 600; }
 .etapas li { display: grid; grid-template-columns: 24px 1fr; gap: 4px 8px; }
 .etapas small { color: var(--texto2); font-size: 14px; grid-column: 2; }
 
-.entrada { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
-.entrada form { width: min(100%, 340px); display: grid; gap: 12px; }
-.entrada label { font-size: 14px; color: var(--texto2); }
-.entrada input { font: inherit; padding: 11px 12px; border: 1px solid var(--borda); border-radius: 8px; background: var(--cartao); color: var(--texto); width: 100%; }
-.entrada button { font: inherit; font-weight: 500; padding: 11px; border: 0; border-radius: 8px; background: var(--texto); color: var(--fundo); cursor: pointer; }
-.entrada [role="alert"] { color: var(--ruim-texto); font-size: 14px; }
+.entrada { min-height: 100dvh; display: grid; place-items: center; padding: 24px 20px 48px; color: #f4f1ea; background: radial-gradient(90% 60% at 50% 32%, #2a2519 0%, #100f0c 55%, #060606 100%); }
+.entrada form, .trancado { width: min(100%, 340px); display: grid; gap: 12px; }
+.entrada .marca { flex-direction: column; gap: 22px; font-size: 32px; letter-spacing: .26em; margin-bottom: 30px; }
+.entrada .marca { text-indent: .26em; }
+.entrada .vazio { text-align: center; color: #a8a297; }
+.entrada label { font-size: 14px; color: #a8a297; }
+.entrada input { font: inherit; padding: 12px 14px; border: 1px solid #4a3d22; border-radius: 8px; background: #0c0b09; color: #f4f1ea; width: 100%; color-scheme: dark; }
+.entrada input:focus-visible { outline-color: #dcae52; }
+.entrada button { font: inherit; font-weight: 600; padding: 12px; margin-top: 6px; border: 0; border-radius: 8px; background: linear-gradient(180deg, #f6dd9c, #cf9d42); color: #1a1407; cursor: pointer; }
+.entrada button:hover { background: linear-gradient(180deg, #fde9b5, #dcab4f); }
+.entrada [role="alert"] { color: #ff9d94; font-size: 14px; }
 
 @media (max-width: 680px) {
   .topo > div { flex-wrap: wrap; gap: 0 16px; padding: 10px 16px 0; }

@@ -10,7 +10,7 @@ export default async function Painel({ children }: { children: ReactNode }) {
   return (
     <>
       <header className="topo"><div>
-        <span className="marca"><Logo tamanho={26} />Trader.AI</span>
+        <span className="marca"><Logo altura={32} />Trader.AI</span>
         <Navegacao />
         <form method="post" action="/api/sair"><button type="submit">Sair</button></form>
       </div></header>
