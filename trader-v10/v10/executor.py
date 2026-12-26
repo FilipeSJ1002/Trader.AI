@@ -188,12 +188,25 @@ class Ciclo:
                 self.log(f"aviso: não li depósitos e saques ({e})")
         patrimonio = self.c.patrimonio()
         queda = self.freio.avaliar(patrimonio, movido, self.agora)
+        self._anotar_patrimonio(patrimonio, movido)
         self.log(f"patrimônio US$ {patrimonio:,.2f}, queda de {queda:.1%} desde o pico "
                  f"(freio em {self.freio.limite:.0%})")
         if self.conta.existe and movido is not None:
             # Depósito contado não conta de novo; o que não foi lido fica para a próxima.
             self.conta.gravar(self.conta.de, self.conta.ate, self.agora)
         return patrimonio
+
+    def _anotar_patrimonio(self, patrimonio: float, movido: float | None) -> None:
+        """Uma linha por leitura: é a curva da conta que o painel mostra."""
+        if not self.armar:
+            return
+        arq = self.pasta / "patrimonio.csv"
+        novo = not arq.exists()
+        with open(arq, "a", encoding="utf-8", newline="") as f:
+            if novo:
+                f.write("em_utc,patrimonio,movido\n")
+            f.write(f"{self.agora:%Y-%m-%d %H:%M:%S},{patrimonio:.2f},"
+                    f"{'' if movido is None else format(movido, '.2f')}\n")
 
     def _vigiar(self) -> int:
         if not self.conta.existe:

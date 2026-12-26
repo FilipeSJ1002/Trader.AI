@@ -412,6 +412,33 @@ Desligar de vez:
 Unregister-ScheduledTask -TaskName "TraderAI Registro"
 ```
 
+### Painel online (site com senha)
+
+Abrir o site:
+```powershell
+Start-Process (Get-Content M:\.Projects\Trader.AI\trader-v10\estado\painel.json | ConvertFrom-Json).url
+```
+
+Definir ou trocar a senha (trocar derruba quem estiver conectado):
+```powershell
+node M:\.Projects\Trader.AI\painel\senha.mjs
+```
+
+O robô manda os números depois de cada ciclo, de hora em hora. Mandar agora (na pasta `trader-v10`):
+```powershell
+python -m v10 painel
+```
+
+Ver se o último envio deu certo (`erro` vazio = certo):
+```powershell
+Get-Content M:\.Projects\Trader.AI\trader-v10\estado\painel_envio.json
+```
+
+Publicar mudanças feitas no código do site:
+```powershell
+vercel deploy --prod --cwd M:\.Projects\Trader.AI\painel
+```
+
 ---
 
 ## 10. Git

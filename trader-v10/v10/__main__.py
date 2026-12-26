@@ -12,6 +12,7 @@ python -m v10 vigiar  [--armar]                     só o freio, entre um ciclo 
 python -m v10 zerar   [--armar]                     fecha tudo e para
 python -m v10 religar --motivo "..."                solta o freio
 python -m v10 ciclo   [--armar]                     para o agendador, de hora em hora
+python -m v10 painel                                envia os números ao site agora
 """
 from __future__ import annotations
 
@@ -84,6 +85,7 @@ def main() -> int:
     s = p.add_subparsers(dest="cmd", required=True)
     s.add_parser("replay")
     s.add_parser("congelar")
+    s.add_parser("painel")
     s.add_parser("previa").add_argument("--capital", type=float, default=1000)
     s.add_parser("registrar").add_argument("--saida", type=Path, required=True)
     for nome in ("operar", "vigiar", "zerar", "ciclo"):
@@ -95,9 +97,17 @@ def main() -> int:
     s.add_parser("religar").add_argument("--motivo", required=True)
     a = p.parse_args()
 
+    if a.cmd == "painel":
+        from v10.painel import publicar
+        print("enviado" if publicar() else "painel não configurado neste computador")
+        return 0
     if a.cmd == "ciclo":
         from v10.agendado import rodar
-        return rodar(a.armar)
+        codigo = rodar(a.armar)
+        if a.armar:
+            from v10.painel import publicar_sem_falhar
+            publicar_sem_falhar()
+        return codigo
     if a.cmd in ("operar", "vigiar", "zerar", "religar"):
         return operar(a)
 
