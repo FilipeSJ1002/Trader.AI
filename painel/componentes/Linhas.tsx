@@ -6,6 +6,8 @@ export type SerieLinha = { id: string; nome: string; cor: string; valores: (numb
 type Props = {
   titulo: string; descricao?: string; x: string[]; series: SerieLinha[]; formato: Formato;
   altura?: number; log?: boolean; referencia?: { valor: number; nome: string }; hora?: boolean;
+  /** Uma linha a mais, que só aparece quando a pessoa liga. */
+  comparar?: { botao: string; explicacao: string; serie: SerieLinha };
 };
 
 const RESPIRO = { cima: 12, baixo: 26 };
@@ -48,10 +50,12 @@ function marcasDeTempo(ini: number, fim: number, largura: number, hora?: boolean
   return s;
 }
 
-export function Linhas({ titulo, descricao, x, series, formato, altura = 280, log, referencia, hora }: Props) {
+export function Linhas({ titulo, descricao, x, series: fixas, formato, altura = 280, log, referencia, hora, comparar }: Props) {
   const [caixa, largura] = useLargura<HTMLDivElement>(760);
   const [i, setI] = useState<number | null>(null);
   const [tabela, setTabela] = useState(false);
+  const [comparando, setComparando] = useState(false);
+  const series = comparar && comparando ? [...fixas, comparar.serie] : fixas;
   const f = FORMATOS[formato];
   const t = useMemo(() => x.map((d) => Date.parse(d.length === 10 ? `${d}T00:00:00Z` : d)), [x]);
   const nomear = series.length > 1 && series.length <= 6;
@@ -105,7 +109,10 @@ export function Linhas({ titulo, descricao, x, series, formato, altura = 280, lo
 
   return (
     <figure className="cartao">
-      <figcaption><h3>{titulo}</h3>{descricao && <p>{descricao}</p>}</figcaption>
+      <figcaption><h3>{titulo}</h3>{descricao && <p>{descricao}</p>}{comparar && comparando && <p>{comparar.explicacao}</p>}</figcaption>
+      {comparar && (
+        <div className="filtros" style={{ marginBottom: 12 }}>
+          <button type="button" aria-pressed={comparando} onClick={() => setComparando((v) => !v)}>{comparar.botao}</button></div>)}
       {series.length > 1 && (
         <ul className="legenda">{series.map((s) => (
           <li key={s.id}><i className="traco" style={{ background: s.cor }} />{s.nome}</li>))}</ul>)}

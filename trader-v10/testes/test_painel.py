@@ -90,14 +90,41 @@ def test_resumo_completo_e_json_valido(ao_vivo, regras, registro, tmp_path, monk
         {"url": "https://x", "chave": "k", "registros": [str(p) for p in registro]}))
     enviados = []
     assert painel.publicar(tmp_path, T("2026-12-20 02:15"), lambda: c, lambda *a, **k: ao_vivo
-                           .ate_vespera(T("2026-12-20")), lambda *a: enviados.append(a))
+                           .ate_vespera(T("2026-12-20")), lambda *a: enviados.append(a),
+                           lambda q, pasta: pd.Series(50_000.0, pd.DatetimeIndex(q)))
     (url, chave, tipo, d), = enviados
     json.dumps(d, allow_nan=False)
     assert (url, tipo) == ("https://x", "vivo") and len(d["patrimonio"]) == 50
+    assert d["patrimonio_btc"] == [d["patrimonio"][0][1]] * 50     # BTC parado: valor parado
     assert d["posicao"]["ETH"] == pytest.approx(0.2, abs=0.01)
     assert [x["dia"] for x in d["comparacao"]["dias"]] == ["2026-12-18", "2026-12-19"]
     assert d["registro"]["series"][0]["id"] == "carteira"
     assert d["registro"]["series"][0]["sharpe"] is None       # menos de 30 dias
+
+
+def test_mesmo_dinheiro_em_btc():
+    p = leituras(("2026-12-18 00:15", 1000, 0), ("2026-12-18 01:15", 1010, 0),
+                 ("2026-12-18 02:15", 1510, 500), ("2026-12-18 03:15", 1500, 0))
+    v = painel.mesmo_em_btc(p, pd.Series([100.0, np.nan, 50.0, 80.0]))
+    assert v.iloc[[0, 2, 3]].tolist() == pytest.approx([1000, 1000, 1600])   # 10 BTC, depois 20
+    assert np.isnan(v.iloc[1])
+    assert painel.mesmo_em_btc(p, pd.Series([np.nan, 1.0, 1.0, 1.0])).isna().all()
+
+
+def test_preco_do_btc_buscado_uma_vez_e_falha_nao_derruba(tmp_path):
+    q = pd.Series(pd.to_datetime(["2026-12-18 00:15:03", "2026-12-18 01:15:03"]))
+    pedidos = []
+
+    def cai_no_segundo(t):
+        pedidos.append(t)
+        if len(pedidos) == 2:
+            raise OSError("sem internet")
+        return 100.0
+    a = painel.precos_btc(q, tmp_path, cai_no_segundo)
+    assert a.iloc[0] == 100 and np.isnan(a.iloc[1])
+    b = painel.precos_btc(q, tmp_path, lambda t: pedidos.append(t) or 200.0)
+    assert b.tolist() == [100, 200] and pedidos == [q[0], q[1], q[1]]
+    painel.precos_btc(q, tmp_path, lambda t: pytest.fail("não devia buscar de novo"))
 
 
 def test_site_fora_do_ar_nao_chega_ao_robo(tmp_path, monkeypatch):

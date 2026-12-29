@@ -20,6 +20,8 @@ export default async function AoVivo() {
   const [d, n] = await Promise.all([lerVivo(), lerNoticias()]);
   if (!d) return <SemDados />;
   const p = d.patrimonio, atual = p.at(-1)?.[1] ?? null, inicial = p[0]?.[1] ?? null;
+  const btc = d.patrimonio_btc?.length === p.length && d.patrimonio_btc[0] != null ? d.patrimonio_btc : null;
+  const fimBtc = btc?.findLast((v) => v !== null) ?? null;
   const pico = d.freio.pico, queda = atual !== null && pico ? Math.max(0, 1 - atual / pico) : 0;
   const horas = (Date.now() - Date.parse(d.gerado_em)) / 3_600_000;
   const moedas = Object.keys(d.alvo.pesos).filter((m) => d.alvo.pesos[m] || d.posicao?.[m])
@@ -35,14 +37,17 @@ export default async function AoVivo() {
       {horas > 3 && <p className="aviso"><b>Sem notícias há {Math.floor(horas)} horas.</b> O computador deve estar desligado ou sem internet. As posições continuam abertas na corretora.</p>}
       <div className="quadros">
         <Quadro rotulo="Patrimônio" numero={atual === null ? "–" : usd(atual)}>
-          {atual !== null && inicial ? `${pctSinal(atual / inicial - 1, 2)} desde ${dataHora(p[0][0])}` : ""}</Quadro>
+          {atual !== null && inicial ? `${pctSinal(atual / inicial - 1, 2)} desde o início, em ${dataHora(p[0][0])}` : ""}</Quadro>
         <Quadro rotulo="Queda desde o pico" numero={pct(queda)} medidor={{ parte: queda / d.freio.limite, cor: queda > d.freio.limite * 0.7 ? "var(--critico)" : undefined }}>
           O freio zera tudo em {pct(d.freio.limite, 0)}</Quadro>
         <Quadro rotulo="Dias seguidos perto do ideal" numero={`${Math.min(c.seguidos, META_DIAS)} de ${META_DIAS}`} medidor={{ parte: c.seguidos / META_DIAS }}>
           {ultimo ? `Diferença de ${pct(Math.abs(ultimo.executado - ultimo.ideal), 2)} no último dia; limite de ${pct(c.limite, 0)}` : `Diferença menor que ${pct(c.limite, 0)}`}</Quadro>
       </div>
       {p.length > 1 && <Linhas titulo="Patrimônio da conta" descricao="Em dólares. Uma leitura por hora, no horário de Brasília." x={p.map(([t]) => t)} formato="usd" hora
-        series={[{ id: "conta", nome: "Patrimônio", cor: "var(--s1)", valores: p.map(([, v]) => v) }]} />}
+        series={[{ id: "conta", nome: "Patrimônio", cor: "var(--s1)", valores: p.map(([, v]) => v) }]}
+        comparar={btc && fimBtc !== null && atual !== null && inicial ? { botao: "Comparar com BTC",
+          explicacao: `Quanto valeria o mesmo dinheiro se tivesse virado BTC no início: conta ${pctSinal(atual / inicial - 1, 2)}, BTC ${pctSinal(fimBtc / inicial - 1, 2)}.`,
+          serie: { id: "btc", nome: "Em BTC", cor: "var(--s2)", valores: btc } } : undefined} />}
       {c.dias.length > 0 ? (
         <Linhas titulo="Executado e ideal" descricao="Ganho acumulado da conta contra o que a estratégia daria sem atraso nem arredondamento." x={c.dias.map((x) => x.dia)} formato="pctSinal"
           series={[{ id: "e", nome: "Executado", cor: "var(--s1)", valores: c.dias.map((x) => x.executado) }, { id: "i", nome: "Ideal", cor: "var(--s2)", valores: c.dias.map((x) => x.ideal) }]} />

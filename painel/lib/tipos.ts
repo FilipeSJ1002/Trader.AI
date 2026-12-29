@@ -9,6 +9,7 @@ export type Vivo = {
   gerado_em: string; inicio: string;
   freio: { limite: number; pico: number | null; disparado_em: string | null };
   patrimonio: [string, number][];
+  patrimonio_btc?: (number | null)[];
   execucoes: Execucao[];
   alvo: { dia: string | null; pesos: Record<string, number> };
   posicao: Record<string, number> | null;

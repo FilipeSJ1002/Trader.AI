@@ -21,7 +21,7 @@ from v10.carteira import apurar, medidas
 from v10.config import ler_config
 from v10.executor import ESTADO, ler_operacao
 from v10.freio import gravar_json
-from v10.mercado import UM_DIA, Mercado, agora_utc, baixar
+from v10.mercado import UM_DIA, VELAS, Mercado, agora_utc, baixar
 from v10.registrar import INICIO, MINIMO_PARA_SHARPE
 
 ORDEM = ["carteira", "v9", "btc100", "carry7", "classificador", "tendencia", "carry",
@@ -106,6 +106,46 @@ def comparar(executado: pd.DataFrame, ideal: pd.Series, limite: float = 0.01) ->
             "seguidos": seguidos, "limite": limite}
 
 
+# ── o mesmo dinheiro em BTC ─────────────────────────────────────────────────
+def _btc_no_minuto(quando: pd.Timestamp) -> float | None:
+    """Preço público do BTC no mercado real, na abertura do minuto da leitura."""
+    ini = int(quando.floor("min").timestamp() * 1000)
+    with urllib.request.urlopen(f"{VELAS}?symbol=BTCUSDT&interval=1m&startTime={ini}&limit=1",
+                                timeout=15) as r:
+        v = json.load(r)
+    return float(v[0][1]) if v and v[0][0] == ini else None
+
+
+def precos_btc(quando: pd.Series, pasta: Path, buscar=_btc_no_minuto) -> pd.Series:
+    """Um preço por leitura do patrimônio. Cada um é buscado uma vez e fica em estado/btc.csv."""
+    arq = pasta / "btc.csv"
+    tem = _csv(arq, index_col=0, parse_dates=True)
+    tem = tem["preco"] if len(tem) else pd.Series(dtype=float)
+    novos = {}
+    for t in quando[~quando.isin(tem.index)]:
+        try:
+            v = buscar(t)
+        except Exception:                 # sem internet: tenta de novo no próximo ciclo
+            break
+        if v:
+            novos[t] = v
+    if novos:
+        extra = pd.Series(novos)
+        tem = (pd.concat([tem, extra]) if len(tem) else extra).sort_index()
+        tem.rename("preco").rename_axis("em_utc").to_csv(arq, lineterminator="\n")
+    return tem.reindex(pd.DatetimeIndex(quando))
+
+
+def mesmo_em_btc(p: pd.DataFrame, preco: pd.Series) -> pd.Series:
+    """Quanto valeria a conta se o dinheiro do início (e cada depósito) tivesse virado BTC."""
+    x = pd.Series(preco.to_numpy(dtype=float), p.index)
+    if x.empty or pd.isna(x.iloc[0]):
+        return x * float("nan")
+    comprado = p.movido.fillna(0.0) / x.ffill()
+    comprado.iloc[0] = p.patrimonio.iloc[0] / x.iloc[0]
+    return comprado.cumsum() * x
+
+
 def _afinar(p: pd.DataFrame, agora: pd.Timestamp) -> pd.DataFrame:
     velho = p.em_utc < agora - pd.Timedelta(hours=HORAS_DETALHADAS)
     return p[~velho | ~p.em_utc.dt.floor("D").duplicated()]
@@ -113,8 +153,10 @@ def _afinar(p: pd.DataFrame, agora: pd.Timestamp) -> pd.DataFrame:
 
 # ── o resumo ────────────────────────────────────────────────────────────────
 def montar(pasta: Path, registros: dict[str, pd.DataFrame], r: pd.DataFrame,
-           agora: pd.Timestamp, posicao: dict | None) -> dict:
+           agora: pd.Timestamp, posicao: dict | None, btc=precos_btc) -> dict:
     p = _csv(pasta / "patrimonio.csv", parse_dates=["em_utc"])
+    if len(p):
+        p["em_btc"] = mesmo_em_btc(p, btc(p.em_utc, pasta))
     x = _csv(pasta / "execucoes.csv")
     freio = json.loads((pasta / "freio.json").read_text(encoding="utf-8"))
     alvo = registros["carteira"].iloc[-1] if "carteira" in registros else pd.Series(dtype=float)
@@ -136,6 +178,9 @@ def montar(pasta: Path, registros: dict[str, pd.DataFrame], r: pd.DataFrame,
         "patrimonio": [] if p.empty else
             [[f"{t:%Y-%m-%dT%H:%M:%SZ}", round(float(v), 2)]
              for t, v in _afinar(p, agora)[["em_utc", "patrimonio"]].itertuples(index=False)],
+        # na mesma ordem de "patrimonio"
+        "patrimonio_btc": [] if p.empty else
+            [None if pd.isna(v) else round(float(v), 2) for v in _afinar(p, agora).em_btc],
         "execucoes": json.loads(x.tail(60).to_json(orient="records")) if len(x) else [],
         "alvo": {"dia": f"{alvo.name:%Y-%m-%d}" if len(alvo) else None,
                  "pesos": {a[:-4]: round(float(v), 5) for a, v in alvo.items()}},
@@ -170,7 +215,7 @@ def enviar(url: str, chave: str, tipo: str, dados: dict) -> None:
 
 
 def publicar(pasta: Path = ESTADO, agora: pd.Timestamp | None = None, abrir=None,
-             baixar=baixar, enviar=enviar) -> bool:
+             baixar=baixar, enviar=enviar, btc=precos_btc) -> bool:
     """Devolve False se o painel não foi configurado neste computador."""
     arq = pasta / "painel.json"
     if not arq.exists():
@@ -186,7 +231,7 @@ def publicar(pasta: Path = ESTADO, agora: pd.Timestamp | None = None, abrir=None
         posicao = ler_posicao(abrir(), cfg["universo"]["todos"])
     except Exception:                     # sem a posição, o resto ainda interessa
         posicao = None
-    enviar(c["url"], c["chave"], "vivo", montar(pasta, registros, r, agora, posicao))
+    enviar(c["url"], c["chave"], "vivo", montar(pasta, registros, r, agora, posicao, btc))
     return True
 
 
