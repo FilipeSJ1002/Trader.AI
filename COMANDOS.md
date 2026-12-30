@@ -12,8 +12,8 @@ Referência única de operação do projeto. Todo comando importante mora aqui.
 ## Ligar os robôs (depois de ligar o PC)
 
 Eles voltam sozinhos: basta ligar o PC e entrar na sua conta do Windows. A V10 roda
-no minuto 15 de cada hora, as notícias no minuto 45 e o registro às 21:10. Os
-comandos abaixo servem para não esperar e funcionam em qualquer pasta, sem o venv.
+no minuto 15 de cada hora, o robô de ações (só simulação) no minuto 35, as notícias
+no minuto 45 e o registro às 21:10. Os comandos abaixo servem para não esperar e funcionam em qualquer pasta, sem o venv.
 
 Ligar e rodar tudo agora:
 ```powershell
@@ -31,6 +31,11 @@ Get-ScheduledTask "TraderAI*" | Disable-ScheduledTask
 ```
 
 Com o PC desligado ou suspenso nada roda, nem o freio de segurança.
+
+Ver as contas da simulação de ações (não envia ordens, nem tem como):
+```powershell
+Set-Location M:\.Projects\Trader.AI\trader-v10; ..\venv\Scripts\python.exe -m acoes ver
+```
 
 ---
 

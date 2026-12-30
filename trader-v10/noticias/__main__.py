@@ -78,9 +78,9 @@ def atualizar_btc(b: Banco, agora: datetime, baixar=None) -> None:
     b.guardar_btc({f"{d:%Y-%m-%d}": float(v) for d, v in r.items() if f"{d:%Y-%m-%d}" > primeira[:10]})
 
 
-def publicar(dados: dict, pasta: Path, agora: datetime, enviar=None) -> bool:
+def publicar(dados: dict, pasta: Path, agora: datetime, enviar=None, tipo: str = "noticias") -> bool:
     """Só envia se algo mudou, ou de 6 em 6 horas."""
-    destino, arq = _ler_json(pasta / "painel.json"), pasta / "noticias_envio.json"
+    destino, arq = _ler_json(pasta / "painel.json"), pasta / f"{tipo}_envio.json"
     if not destino:
         return False
     marca = hashlib.sha256(json.dumps({k: v for k, v in dados.items() if k != "gerado_em"},
@@ -90,7 +90,7 @@ def publicar(dados: dict, pasta: Path, agora: datetime, enviar=None) -> bool:
         return False
     if enviar is None:
         from v10.painel import enviar
-    enviar(destino["url"], destino["chave"], "noticias", dados)
+    enviar(destino["url"], destino["chave"], tipo, dados)
     from v10.freio import gravar_json
     gravar_json(arq, {"em": iso(agora), "marca": marca})
     return True

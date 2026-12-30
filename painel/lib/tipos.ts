@@ -67,3 +67,16 @@ export type Noticias = {
   dias: { dia: string; humor: number | null; btc_seguinte: number | null; positivas: number; negativas: number; neutras: number }[];
   placar: { dias: number; acertos: number; sempre_igual: number };
 };
+export type Acoes = {
+  gerado_em: string; capital: number; faixa: number; problema: string | null;
+  custos: { taxa: number; taxa_minima: number; imposto_dividendo: number };
+  contas: {
+    id: string; valor: number; retorno: number; caixa: number; taxas: number; dividendos: number; ordens: number;
+    posicao: Record<string, number>; meta: Record<string, number>; decisao: string | null;
+  }[];
+  quando: string[]; valores: Record<string, number[]>;
+  lancamentos: {
+    conta: string; em: string; pregao: string; tipo: "compra" | "venda" | "dividendo" | "desdobramento";
+    ativo: string; qtd: number; caixa: number; preco: number; taxa: number;
+  }[];
+};

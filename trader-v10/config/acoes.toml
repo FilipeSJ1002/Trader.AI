@@ -1,0 +1,17 @@
+# Robô de ações em SIMULAÇÃO. Nenhuma ordem sai daqui.
+# As regras de compra e venda não estão aqui: vêm do registro congelado em 26/12/2026.
+
+capital = 1000.0             # dólares fictícios em cada conta
+faixa = 0.05                 # só negocia quando o peso se afasta mais que isto da meta
+decisao_max_dias = 4         # decisão mais velha que isto não vale
+
+[custos]                     # página oficial da Binance (U.S. Stock Trading), lida em 26/12/2026
+taxa = 0.0005                # 0,05% da ordem...
+taxa_minima = 0.17           # ...ou US$ 0,17, o que for maior
+ordem_minima = 5.0
+meio_spread = 0.0001         # suposição: ETFs muito negociados
+imposto_dividendo = 0.30     # retido nos EUA de quem mora no Brasil
+
+[seguranca]
+cotacao_max_min = 20         # cotação mais velha que isto não serve para negociar
+salto = 0.20                 # variação que faz esperar um pregão: pode ser desdobramento

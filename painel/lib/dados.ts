@@ -4,9 +4,9 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { COOKIE, sessaoValida } from "./sessao";
-import type { Historico, Noticias, Vivo } from "./tipos";
+import type { Acoes, Historico, Noticias, Vivo } from "./tipos";
 
-export const TIPOS = ["vivo", "historico", "noticias"] as const;
+export const TIPOS = ["vivo", "historico", "noticias", "acoes"] as const;
 export type Tipo = (typeof TIPOS)[number];
 
 export async function exigirSessao(): Promise<void> {
@@ -41,6 +41,7 @@ const CAMPOS: Record<Tipo, [listas: string[], objetos: string[]]> = {
   vivo: [["patrimonio", "execucoes"], ["freio", "alvo", "motores", "comparacao", "registro"]],
   historico: [["versoes", "planos", "regras", "roteiro"], ["curvas", "modelos", "testnet_v9"]],
   noticias: [["fontes", "itens", "dias"], ["ia", "hoje", "placar"]],
+  acoes: [["contas", "quando", "lancamentos"], ["custos", "valores"]],
 };
 
 /** Um envio torto não pode apagar o último resumo bom. */
@@ -54,6 +55,7 @@ export function valido(tipo: Tipo, d: unknown): boolean {
 
 export const lerVivo = cache(async () => { await exigirSessao(); return (await ler("vivo")) as Vivo | null; });
 export const lerNoticias = cache(async () => { await exigirSessao(); return (await ler("noticias")) as Noticias | null; });
+export const lerAcoes = cache(async () => { await exigirSessao(); return (await ler("acoes")) as Acoes | null; });
 export const lerHistorico = cache(async () => {
   await exigirSessao();
   return (await ler("historico")) as Historico | null;
