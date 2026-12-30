@@ -21,6 +21,10 @@ minimo_titulos = 10
 maximo_palavras = 20000
 C = [1.0, 10.0, 100.0]       # escolhido pela menor perda logarítmica na validação
 
+[finbert]                    # detalhes que o protocolo não dizia, fixados em 30/12/2026 antes de rodar
+maximo_pedacos = 64          # título mais longo é cortado
+C = 1.0                      # sem escolha, como na referência de preço
+
 [medida]
 defasagens = 5               # Newey-West
 embaralhadas = 2000

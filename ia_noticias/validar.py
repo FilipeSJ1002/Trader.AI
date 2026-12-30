@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from . import dados, medida, modelos
+from . import dados, finbert, medida, modelos
 
 
 def preparar() -> tuple[pd.DataFrame, pd.Series, pd.DatetimeIndex, float]:
@@ -19,10 +19,19 @@ def referencias() -> dict:
     yt, yv = y[y.index < dv[0]], y.loc[dv]
     s = {"limite_neutro_%": 100 * limite, "dias_treino": len(yt), "classes_treino": yt.value_counts().to_dict(),
          "classes_validacao": yv.value_counts().to_dict()}
-    for nome, p in (("resposta fixa", modelos.fixa(yt, dv)), ("so preco", modelos.so_preco(x, yt, dv))):
+    for nome, p in (("resposta fixa", modelos.fixa(yt, dv)), ("so preco", modelos.por_numeros(x.drop(columns="retorno"), yt, dv, dados.CFG["preco"]["C"]))):
         s[nome] = {"perda": modelos.perda(p, yv), **medida.avaliar(modelos.posicao(p, dv), x.retorno)}
     s["comprar e segurar"] = medida.avaliar(pd.Series(1, index=dv), x.retorno)
     return s
+
+
+def sentimento(versao: str) -> dict:
+    x, y, dv, _ = preparar()
+    yt, yv = y[y.index < dv[0]], y.loc[dv]
+    s = finbert.media_do_dia(dados.noticias(versao), pd.read_parquet(finbert.NOTAS))
+    p = modelos.por_numeros(s, yt, dv, dados.CFG["finbert"]["C"])
+    return {"nota_media_treino": s.sentimento[s.index.isin(yt.index)].mean(), "nota_media_validacao": s.sentimento.loc[dv].mean(),
+            "perda": modelos.perda(p, yv), **medida.avaliar(modelos.posicao(p, dv), x.retorno)}
 
 
 def texto(versao: str) -> dict:

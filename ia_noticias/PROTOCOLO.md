@@ -80,6 +80,15 @@ Escolhidos antes de ver qualquer resultado; estão em `ia_noticias/config.toml`.
 - Erro de Newey-West com 5 defasagens; 2.000 embaralhadas.
 - A validação serve só para escolher o C e achar defeitos. Ela é curta demais para aprovar ou reprovar.
 
+## Complemento de 30/12/2026, antes de rodar o FinBERT
+
+O protocolo não dizia estes detalhes. Foram fixados sem ver nenhum resultado do FinBERT; nada do que já estava escrito mudou.
+
+- Modelo: `ProsusAI/finbert`, arquivo de pesos de 24/12/2020 (assinatura `e15a7b5738df…`), anterior à validação e ao teste.
+- Nota do título: chance de positivo menos chance de negativo. Nota do dia: média simples dos títulos.
+- Da nota do dia para a resposta: a mesma regressão logística da referência de preço, com C = 1, sem escolha.
+- Título cortado em 64 pedaços de palavra.
+
 ## Depois do teste
 
 - **katelabs** (02 a 04/2026, 89 dias): só relato, curta demais para decidir.

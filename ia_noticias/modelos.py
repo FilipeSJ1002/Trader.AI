@@ -25,10 +25,14 @@ def fixa(y_treino: pd.Series, dias: pd.DatetimeIndex) -> np.ndarray:
     return np.tile([(y_treino == c).mean() for c in ORDEM], (len(dias), 1))
 
 
-def so_preco(x: pd.DataFrame, y_treino: pd.Series, dias: pd.DatetimeIndex) -> np.ndarray:
-    x = x.drop(columns="retorno")
-    m = make_pipeline(StandardScaler(), LogisticRegression(C=CFG["preco"]["C"], max_iter=5000))
-    return m.fit(x.loc[y_treino.index], y_treino).predict_proba(x.loc[dias])
+def por_numeros(x: pd.DataFrame, y_treino: pd.Series, dias: pd.DatetimeIndex, C: float) -> np.ndarray:
+    """Regressão logística sobre as colunas de x. Dia que não está em x: neutro."""
+    y = y_treino[y_treino.index.isin(x.index)]
+    m = make_pipeline(StandardScaler(), LogisticRegression(C=C, max_iter=5000)).fit(x.loc[y.index], y)
+    p = np.tile([0.0, 1.0, 0.0], (len(dias), 1))
+    tem = dias.isin(x.index)
+    p[tem] = m.predict_proba(x.loc[dias[tem]])
+    return p
 
 
 class Texto:

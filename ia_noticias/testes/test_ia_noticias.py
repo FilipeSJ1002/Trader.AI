@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from ia_noticias import dados, medida, modelos
+from ia_noticias import dados, finbert, medida, modelos
 
 T = pd.Timestamp
 
@@ -96,3 +96,26 @@ def test_palavras_saem_so_do_treino_e_dia_sem_noticia_e_neutro():
     t = modelos.Texto(n, treino); p, _ = t.prever(y[treino], y.index[90:], 1.0)
     assert "inedita" not in t.v.vocabulary_
     assert modelos.posicao(p, y.index[90:]).iloc[-1] == 0
+
+
+def test_sentimento_segue_os_nomes_das_classes_e_nao_a_ordem():
+    p = np.array([[.7, .1, .2]])
+    assert finbert.sentimento(p, {0: "positive", 1: "negative", 2: "neutral"})[0] == pytest.approx(.6)
+    assert finbert.sentimento(p, {0: "neutral", 1: "Positive", 2: "Negative"})[0] == pytest.approx(-.1)
+
+
+def test_media_do_dia_nao_depende_da_quantidade_e_falta_de_nota_e_erro():
+    d1, d2 = T("2021-01-01"), T("2021-01-02")
+    n = pd.DataFrame({"titulo": ["a", "b", "a"], "dia": [d1, d1, d2]}); g = pd.DataFrame({"titulo": ["a", "b"], "nota": [1.0, -0.5]})
+    r = finbert.media_do_dia(n, g).sentimento
+    assert r[d1] == pytest.approx(.25) and r[d2] == 1.0
+    with pytest.raises(ValueError, match="sem nota"):
+        finbert.media_do_dia(n, g[:1])
+
+
+def test_por_numeros_acha_sinal_e_deixa_neutro_o_dia_sem_noticia():
+    i = pd.date_range("2021-01-01", periods=400); g = np.random.default_rng(5)
+    r = pd.Series(g.normal(0, .03, 400), index=i); y = dados.classes(r, .012)
+    x = pd.DataFrame({"sentimento": r * 10 + g.normal(0, .2, 400)}, index=i).drop(i[390])
+    pos = modelos.posicao(modelos.por_numeros(x, y[i[:300]], i[302:], 1.0), i[302:])
+    assert medida.avaliar(pos, r)["t"] > 4 and pos[i[390]] == 0

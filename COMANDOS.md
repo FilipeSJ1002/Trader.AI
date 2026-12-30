@@ -519,7 +519,12 @@ Fontes, modelo da IA e limite de notícias por dia: `trader-v10/config/noticias.
 
 Rode da raiz do projeto, com o venv ativado. Não mexe na V10 e o período de teste fica trancado.
 
-Referências e modelo leve na validação:
+Dar nota aos títulos com o FinBERT (ambiente separado, usa a placa de vídeo):
+```powershell
+.\ia_noticias\venv\Scripts\python.exe -m ia_noticias finbert
+```
+
+Referências, modelo leve e FinBERT na validação:
 ```powershell
 python -m ia_noticias validar
 ```
