@@ -1,0 +1,27 @@
+# Congelado com o PROTOCOLO.md antes de qualquer treino. Mudar aqui exige outro protocolo e outro teste.
+[periodos]                   # dia da notícia, em UTC
+treino    = ["2019-11-01", "2023-06-30"]
+validacao = ["2023-07-01", "2023-12-31"]
+teste     = ["2024-01-01", "2025-07-31"]
+folga_dias = 2               # os últimos dias de cada parte saem: o preço deles cai na parte seguinte
+
+[noticia]
+atraso_h = 1                 # só conta depois disso, como no nosso coletor
+mesma_noticia_h = 48         # mesmo título ou endereço nesse prazo é a mesma; vale a hora mais tarde
+
+[preco]
+entrada = "00:05"            # do dia seguinte, até a mesma hora do outro
+custo_por_lado = 0.0004
+retornos_passados = [1, 3, 7, 30]
+oscilacao_dias = 7
+C = 1.0
+
+[texto]
+minimo_titulos = 10
+maximo_palavras = 20000
+C = [1.0, 10.0, 100.0]       # escolhido pela menor perda logarítmica na validação
+
+[medida]
+defasagens = 5               # Newey-West
+embaralhadas = 2000
+t_minimo = 2.5

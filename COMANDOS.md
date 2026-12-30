@@ -515,6 +515,20 @@ Fontes, modelo da IA e limite de notícias por dia: `trader-v10/config/noticias.
 
 ---
 
+### IA própria de notícias (estudo)
+
+Rode da raiz do projeto, com o venv ativado. Não mexe na V10 e o período de teste fica trancado.
+
+Referências e modelo leve na validação:
+```powershell
+python -m ia_noticias validar
+```
+
+Testes automáticos:
+```powershell
+python -m pytest ia_noticias/testes -q
+```
+
 ## 10. Git
 
 ```powershell

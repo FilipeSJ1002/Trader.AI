@@ -1,0 +1,89 @@
+# Protocolo da IA de notícias (30/12/2026)
+
+> **CONGELADO em 30/12/2026, com o sim do Filipe**  
+> Publicado no git antes de qualquer treino. Nada muda daqui em diante; mudança vira outro protocolo, com novo teste.
+> O período de teste está trancado no código (`ia_noticias/`).
+
+## Pergunta
+
+As notícias de um dia ajudam a prever o Bitcoin do dia seguinte, a ponto de pagar o custo?
+
+## Alvo
+
+- **Resposta certa:** retorno do BTC no dia seguinte, em UTC. Entrada às 00:05, saída às 00:05 do outro dia, com os preços de 1 minuto da Binance em `data/`.
+- **Três respostas:** sobe, neutro, cai. O limite é simétrico e calculado só no treino, de modo que um terço dos dias de treino fique neutro.
+- É a mesma conta do placar do Claude (dia da leitura contra BTC do dia seguinte), o que permite comparar os dois.
+
+## Notícias
+
+- Uma notícia só conta 1 hora depois de publicada. No dia D entram as publicadas até 22:59 UTC de D.
+- Só o título, que é o que existe em todas as bases.
+- **Quantidade de notícias não entra** como informação: o volume das bases cresce com o tempo e viraria pista falsa.
+- Limpeza: converter a principal de `Asia/Tehran` para UTC; tirar repetidas, sem título e hora ambígua; tirar todo o CryptoPanic; Blockworks só pela CryptoVision. Quando a mesma notícia tem duas horas, vale **a mais tarde**.
+- Os rótulos de sentimento e as notas que vêm prontos nas bases não são usados. As leituras do Claude também não.
+
+## Duas versões
+
+| Versão | Bases | Para quê |
+|---|---|---|
+| **Livre** | só CryptoVision | a que pode ir para um produto |
+| **Estudo** | principal + CryptoVision | saber quanto se perde ficando só com a livre |
+
+## Separação por tempo
+
+| Parte | Período | Dias | Livre | Estudo |
+|---|---|---|---|---|
+| Treino | 01/11/2019 a 30/06/2023 | 1.336 | 47.971 | 112.807 |
+| Validação | 01/07 a 31/12/2023 | 182 | 8.093 | 31.246 |
+| **Teste** | 01/01/2024 a 31/07/2025 | 576 | cerca de 34 mil | cerca de 153 mil |
+
+Os 2 últimos dias de cada parte ficam de fora, porque o preço deles cairia na parte seguinte (dias já descontados na tabela). Dia sem notícia fica fora do treino e conta como neutro no teste. O teste abre **uma vez**, com todos os modelos juntos.
+
+## Modelos, nesta ordem
+
+1. **Referência fixa:** sempre a mesma resposta, a mais comum no treino; e comprar e segurar.
+2. **Referência de preço:** regressão logística sobre retornos passados de 1, 3, 7 e 30 dias e a oscilação recente.
+3. **Modelo leve de texto:** palavras do título (TF-IDF) com regressão logística. Cada dia pesa igual no treino. Um único ajuste, a força da regularização, com 3 valores, escolhido na validação.
+4. **FinBERT pronto**, sem ajuste: média do sentimento do dia.
+
+Os modelos 3 e 4 rodam nas duas versões: **4 tentativas** no teste.
+
+## Conta
+
+- "Sobe" compra, "cai" vende, "neutro" fica fora. É medida de sinal, não proposta de estratégia.
+- Custo de 0,08% por operação completa, metade a cada entrada ou saída.
+- **Medida principal:** ganho líquido diário **descontado o que o BTC daria com a mesma exposição média**. Isso tira o efeito de estar só acompanhando o mercado, que já enganou o projeto na V1.
+- Medida de apoio: acerto balanceado da direção.
+
+## Aprovação: precisa passar em tudo
+
+1. t ≥ 2,50 na medida principal, com erro corrigido para dias dependentes. Com 4 tentativas a correção pediria 2,24; fica o valor mais duro, padrão do projeto.
+2. Ganhar das duas referências depois do custo.
+3. Resultado positivo em 2024 e em 2025, separados.
+4. Com as notícias embaralhadas entre os dias, o ganho tem que sumir.
+
+Se nenhum passar, o resultado é "sem sinal" e **não** se ajusta modelo maior. Se passar, a próxima etapa ainda é observação no painel, com o sim do Filipe.
+
+> **O que dá para enxergar**  
+> Com 576 dias, só um acerto de direção perto de **55%** alcançaria t = 2,50. O melhor do projeto foi 53,7%. Não passar não prova que notícia seja inútil; prova que o efeito, se existir, é pequeno demais para este teste.
+
+## Detalhes fixados no congelamento
+
+Escolhidos antes de ver qualquer resultado; estão em `ia_noticias/config.toml`.
+
+- Mesma notícia = mesmo título ou mesmo endereço em até 48 horas. Título repetido depois disso é descartado.
+- Texto: cada dia é a média das palavras dos seus títulos, com tamanho 1. Só palavras, sem números, porque o preço no título denunciaria a época. Vocabulário aprendido só no treino, com no mínimo 10 títulos por palavra e no máximo 20 mil palavras.
+- Regularização: C = 1, 10 ou 100; vence a menor perda logarítmica na validação.
+- Referência de preço: C = 1, sem escolha.
+- A resposta é a classe mais provável das três.
+- Para o teste, cada modelo treina de novo com treino + validação, com o C já escolhido. O limite do neutro continua o do treino.
+- Erro de Newey-West com 5 defasagens; 2.000 embaralhadas.
+- A validação serve só para escolher o C e achar defeitos. Ela é curta demais para aprovar ou reprovar.
+
+## Depois do teste
+
+- **katelabs** (02 a 04/2026, 89 dias): só relato, curta demais para decidir.
+- **Prova final:** nosso banco desde 26/12/2026, lado a lado com o Claude, mesma conta, decisão aos 365 dias.
+
+> **Limite conhecido**  
+> Os preços de 2024 e 2025 já foram usados em testes de outras estratégias. As notícias não. Isso pode favorecer a referência de preço, ou seja, deixa a prova mais difícil, não mais fácil.
