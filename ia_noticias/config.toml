@@ -25,6 +25,10 @@ C = [1.0, 10.0, 100.0]       # escolhido pela menor perda logarítmica na valida
 maximo_pedacos = 64          # título mais longo é cortado
 C = 1.0                      # sem escolha, como na referência de preço
 
+[teste]                      # fixado em 30/12/2026, depois da validação e antes de abrir
+C_texto = {livre = 1.0, estudo = 1.0}     # os escolhidos na validação
+"acaso_maximo_%" = 1.25      # 5% dividido pelas 4 tentativas
+
 [medida]
 defasagens = 5               # Newey-West
 embaralhadas = 2000

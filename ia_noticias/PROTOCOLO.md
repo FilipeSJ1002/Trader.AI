@@ -89,6 +89,17 @@ O protocolo não dizia estes detalhes. Foram fixados sem ver nenhum resultado do
 - Da nota do dia para a resposta: a mesma regressão logística da referência de preço, com C = 1, sem escolha.
 - Título cortado em 64 pedaços de palavra.
 
+## Complemento de 30/12/2026, antes de abrir o teste
+
+O Filipe autorizou a abertura. O que o protocolo deixava em aberto, fixado sem ver o teste:
+
+- C do modelo leve: 1 nas duas versões, o escolhido na validação.
+- Referência fixa: a resposta mais comum do treino, que é "sobe". Para passar, o modelo precisa ganhar das três: resposta fixa, comprar e segurar, e só preço.
+- Exigência 3: a medida principal precisa ser positiva em 2024 e em 2025, cada ano com a sua exposição média.
+- Exigência 4: no máximo 1,25% das 2.000 embaralhadas podem igualar o modelo (5% dividido pelas 4 tentativas).
+- Nenhum preço depois de 31/07/2025 é lido.
+- O ensaio com a validação repetiu os números já publicados antes da abertura.
+
 ## Depois do teste
 
 - **katelabs** (02 a 04/2026, 89 dias): só relato, curta demais para decidir.

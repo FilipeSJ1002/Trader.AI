@@ -61,9 +61,9 @@ def pontuar(titulos: list[str], lote: int = 128) -> np.ndarray:
     return nota
 
 
-def atualizar() -> int:
-    """Dá nota ao que falta das duas versões. Só vê até o fim da validação."""
-    t = pd.concat([dados.noticias(v).titulo for v in ("livre", "estudo")]).drop_duplicates()
+def atualizar(abrir_teste: bool = False) -> int:
+    """Dá nota ao que falta das duas versões. Não lê preço nenhum."""
+    t = pd.concat([dados.noticias(v, abrir_teste).titulo for v in ("livre", "estudo")]).drop_duplicates()
     feitas = pd.read_parquet(NOTAS) if NOTAS.exists() else pd.DataFrame({"titulo": [], "nota": []})
     novos = t[~t.isin(feitas.titulo)].tolist()
     if novos:

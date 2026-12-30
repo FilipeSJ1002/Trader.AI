@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from ia_noticias import dados, finbert, medida, modelos
+from ia_noticias import dados, finbert, medida, modelos, testar
 
 T = pd.Timestamp
 
@@ -119,3 +119,29 @@ def test_por_numeros_acha_sinal_e_deixa_neutro_o_dia_sem_noticia():
     x = pd.DataFrame({"sentimento": r * 10 + g.normal(0, .2, 400)}, index=i).drop(i[390])
     pos = modelos.posicao(modelos.por_numeros(x, y[i[:300]], i[302:], 1.0), i[302:])
     assert medida.avaliar(pos, r)["t"] > 4 and pos[i[390]] == 0
+
+
+def test_aprovacao_exige_tudo():
+    bom = {"t": 3.0, "liquido_total_%": 50, "acaso_ganha_%": 0.5}; anos = {2024: {"excesso_dia_%": .1}, 2025: {"excesso_dia_%": .1}}
+    refs = {"a": {"liquido_total_%": 40}, "b": {"liquido_total_%": -5}}
+    assert testar.aprovacao(bom, anos, refs)["PASSOU"]
+    for a, n, r in (({**bom, "t": 2.49}, anos, refs), ({**bom, "acaso_ganha_%": 2}, anos, refs),
+                    (bom, {**anos, 2025: {"excesso_dia_%": -.01}}, refs), (bom, anos, {**refs, "c": {"liquido_total_%": 60}})):
+        assert not testar.aprovacao(a, n, r)["PASSOU"]
+
+
+def test_teste_nao_abre_duas_vezes(tmp_path, monkeypatch):
+    monkeypatch.setattr(finbert, "PASTA", tmp_path / "finbert")
+    (tmp_path / "TESTE_ABERTO.txt").write_text("x")
+    monkeypatch.setattr(testar, "rodar", lambda **k: pytest.fail("abriu de novo"))
+    with pytest.raises(SystemExit, match="já foi aberto"):
+        testar.abrir(tmp_path / "saida.json")
+
+
+def test_partes_do_teste_nao_se_misturam(monkeypatch):
+    i = pd.date_range("2019-10-01", "2025-07-30"); g = np.random.default_rng(2)
+    x = pd.DataFrame({"retorno": g.normal(0, .02, len(i))}, index=i); x.loc["2023-07-01":] *= 50
+    monkeypatch.setattr(dados, "precos", lambda abrir_teste: x)
+    _, y, treino, aprende, prova = testar.preparar(ensaio=False)
+    assert aprende.max() + 2 * dados.DIA < prova.min() and prova.max() == T("2025-07-29") and len(prova) == 576
+    assert (y.loc[treino] == 0).mean() == pytest.approx(1 / 3, abs=.01)          # limite só do treino

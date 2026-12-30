@@ -94,7 +94,8 @@ def precos(abrir_teste: bool = False) -> pd.DataFrame:
     d = pd.read_parquet(RAIZ / "data/BTCUSDT_1m.parquet", columns=["date", "open"])
     s = d.set_index(pd.to_datetime(d.date)).open.sort_index()
     s = s[~s.index.duplicated()]
-    return tabela_de_precos(s if abrir_teste else s[s.index < FIM_LIVRE])
+    fim = pd.Timestamp(CFG["periodos"]["teste"][1]) + DIA if abrir_teste else FIM_LIVRE
+    return tabela_de_precos(s[s.index < fim])                # depois do teste ninguém olha
 
 
 def dias_da_parte(parte: str) -> pd.DatetimeIndex:
