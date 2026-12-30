@@ -517,7 +517,7 @@ Fontes, modelo da IA e limite de notícias por dia: `trader-v10/config/noticias.
 
 ### IA própria de notícias (estudo)
 
-Rode da raiz do projeto, com o venv ativado. Não mexe na V10 e o período de teste fica trancado.
+Rode da raiz do projeto, com o venv ativado. Não mexe na V10. O teste já foi aberto em 30/12/2026, nenhum modelo passou, e ele não abre de novo.
 
 Dar nota aos títulos com o FinBERT (ambiente separado, usa a placa de vídeo):
 ```powershell

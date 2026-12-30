@@ -100,6 +100,21 @@ O Filipe autorizou a abertura. O que o protocolo deixava em aberto, fixado sem v
 - Nenhum preço depois de 31/07/2025 é lido.
 - O ensaio com a validação repetiu os números já publicados antes da abertura.
 
+## Resultado (30/12/2026)
+
+Teste aberto uma única vez, com o código do commit `291a71b`. **Nenhum dos quatro modelos passou.** De 01/01/2024 a 29/07/2025, 576 dias, ganhos em soma simples, já com custo:
+
+| Quem | Dias sobe / neutro / cai | Ganho líquido | t | Acaso faz igual ou melhor | 2024 | 2025 | Passou? |
+|---|---|---|---|---|---|---|---|
+| Comprar e segurar (referência) | 576 / 0 / 0 | +117,2% | | | +89,3% | +27,8% | |
+| Só preço (referência) | 103 / 443 / 30 | +69,8% | 1,75 | 2,3% | +54,0% | +15,8% | |
+| Texto, versão livre | 138 / 354 / 84 | +16,6% | 0,14 | 31,1% | +23,3% | -6,7% | não |
+| Texto, versão estudo | 90 / 473 / 13 | -9,6% | -0,95 | 79,8% | -3,0% | -6,6% | não |
+| FinBERT, versão livre | 76 / 500 / 0 | +29,0% | 0,53 | 21,4% | +18,5% | +10,4% | não |
+| FinBERT, versão estudo | 157 / 419 / 0 | +66,2% | 1,35 | 7,4% | +50,7% | +15,6% | não |
+
+A CoinDesk Data acaba em 01/02/2025; daí em diante a versão estudo só tem a CryptoVision.
+
 ## Depois do teste
 
 - **katelabs** (02 a 04/2026, 89 dias): só relato, curta demais para decidir.
