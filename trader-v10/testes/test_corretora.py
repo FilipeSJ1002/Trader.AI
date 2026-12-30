@@ -92,3 +92,33 @@ def test_preparar_junta_as_moedas_que_ainda_tem_posicao():
     x._api = N(futures_change_margin_type=margem, futures_change_leverage=alavancagem)
     a, b = x.preparar(["BTCUSDT", "ETHUSDT", "SOLUSDT"])
     assert "SOLUSDT" in a and b.endswith("BTCUSDT, ETHUSDT")
+
+
+@pytest.mark.parametrize("erro_do_pc", [-1.5, 0.0, 1.5])
+@pytest.mark.parametrize("ida, volta, quedas", [(0.2, 0.2, 0), (6.0, 0.2, 0), (0.2, 1.5, 0), (0.2, 0.2, 2)])
+def test_hora_nunca_sai_adiantada(monkeypatch, erro_do_pc, ida, volta, quedas):
+    """29/12/2026: conexão lenta entrou na conta e a corretora recusou por -1021."""
+    certo = [1_800_000_000.0]
+    monkeypatch.setattr(corretora.time, "time", lambda: certo[0] + erro_do_pc)
+    monkeypatch.setattr(corretora.time, "sleep", lambda s: certo.__setitem__(0, certo[0] + s))
+    faltam = [quedas]
+
+    class Api:
+        def __init__(self, *a, **k): self.timestamp_offset = 0
+        def _create_futures_api_uri(self, _): return corretora.ENDERECO
+        def futures_get_position_mode(self): return {"dualSidePosition": False}
+
+        def futures_time(self):
+            certo[0] += ida
+            if faltam[0]:
+                faltam[0] -= 1
+                raise requests.ConnectionError()
+            carimbo = int(certo[0] * 1000)
+            certo[0] += volta
+            return {"serverTime": carimbo}
+    monkeypatch.setattr("binance.client.Client", Api)
+    monkeypatch.setenv("BINANCE_FUTURES_API_KEY", "x")
+    monkeypatch.setenv("BINANCE_FUTURES_SECRET_KEY", "x")
+    t = Testnet()
+    adianto = corretora.time.time() * 1000 + t._api.timestamp_offset - certo[0] * 1000
+    assert -5000 < adianto <= 1                       # em ms, contra a hora certa

@@ -73,10 +73,11 @@ class Testnet:
                            requests_params={"timeout": 20})
         if not self._api._create_futures_api_uri("ping").startswith(ENDERECO):
             raise CorretoraIndisponivel("a biblioteca não está apontando para a testnet")
-        # O relógio do Windows anda ~1,4 s adiantado, e a Binance recusa (-1021).
-        antes = time.time()
+        # O relógio do Windows erra mais de 1 s, e a Binance recusa hora adiantada em 1 s,
+        # mas aceita atrasada em até 5 s (-1021). Por isso conta só da resposta em diante:
+        # abrir a conexão ou tentar de novo não entra, e a hora nunca sai adiantada.
         servidor = self._ler(self._api.futures_time)["serverTime"]
-        self._api.timestamp_offset = int(servidor - (antes + time.time()) * 500)
+        self._api.timestamp_offset = int(servidor - time.time() * 1000)
         if self._ler(self._api.futures_get_position_mode)["dualSidePosition"]:
             raise CorretoraIndisponivel(
                 "a conta está em modo hedge; a V10 espera uma posição por moeda")
